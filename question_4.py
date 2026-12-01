@@ -29,28 +29,24 @@ class Rolling_Dices(QWidget):
 
         self.reset_button = QPushButton("Start Over",self)
         self.reset_button.setGeometry(75,100,160,40)
+        self.reset_button.clicked.connect(self.start_over)
 
         self.dice1_label = QLabel(self)
         self.dice1_label.setGeometry(60,170,85,85) 
         self.dice2_label = QLabel(self)
         self.dice2_label.setGeometry(165,170,85,85)
 
-        self.fig, self.ax = plt.subplots(1,1,figsize=(4.7, 4.3))
-        self.ax.set_title("Dice Sum Distribution")
-        self.ax.set_xlabel("Sum of Dice")
-        self.ax.set_ylabel("Frequency")
-
-        self.graph_label = QLabel(self)
-        self.graph_label.setGeometry(300, 30, 470, 430)
-        self.fig.savefig("graph.png", dpi=200)
-        graph_pic = QPixmap("graph.png")
-        graph_pic.setDevicePixelRatio(2)
-        self.graph_label.setPixmap(graph_pic)
-
         self.dice1_label.setPixmap(self.dice_pic_list[1])
         self.dice2_label.setPixmap(self.dice_pic_list[1])
 
         self.sum_counter = [0,0,0,0,0,0,0,0,0,0,0,0,0]
+
+        self.graph_label = QLabel(self)
+        self.graph_label.setGeometry(300, 30, 470, 430)
+
+        self.fig, self.ax = plt.subplots(1,1,figsize=(4.7, 4.3))
+        self.draw_graph()
+
 
     def draw_graph(self):
         self.ax.clear()
@@ -77,7 +73,16 @@ class Rolling_Dices(QWidget):
         self.sum_counter[sum] += 1
 
         self.draw_graph()
-        
+
+    def start_over(self):
+
+        self.sum_counter = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        self.dice1_label.setPixmap(self.dice_pic_list[1])
+        self.dice2_label.setPixmap(self.dice_pic_list[1])
+
+        self.draw_graph()
+
+
 
 if __name__ == "__main__":
   app = QApplication([])
